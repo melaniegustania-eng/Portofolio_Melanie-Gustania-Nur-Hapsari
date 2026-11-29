@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Melanie Gustania Nur Hapsari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Efek Gelembung Warna Mengambang di Background -->
+    <div class="bg-bubbles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo nav-trigger" data-target="beranda">
+                <span data-i18n="nav_logo">Portofolio</span><span>.</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><button class="tab-link active" data-target="beranda" data-i18n="nav_home">Beranda</button></li>
+                    <li><button class="tab-link" data-target="tentang" data-i18n="nav_about">Tentang Saya</button></li>
+                    <li><button class="tab-link" data-target="pendidikan-skill" data-i18n="nav_edu">Pendidikan & Skill</button></li>
+                    <li><button class="tab-link" data-target="pengalaman" data-i18n="nav_exp">Pengalaman</button></li>
+                    <li><button class="tab-link" data-target="organisasi" data-i18n="nav_proj">Proyek</button></li>
+                    <li><button class="tab-link" data-target="sertifikat" data-i18n="nav_cert">Sertifikat</button></li>
+                    <li><button class="tab-link btn-nav" data-target="kontak" data-i18n="nav_contact">Kontak</button></li>
+                </ul>
+            </nav>
+
+            <!-- Kontrol Bahasa (ID/EN) & Tema (Gelap/Terang) -->
+            <div class="nav-controls">
+                <div class="lang-switch" role="group" aria-label="Pilih Bahasa">
+                    <button type="button" class="lang-btn active" data-lang="id">ID</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ubah Tema" title="Ubah Tema">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Area Konten Utama -->
+    <main class="main-content">
+
+        <!-- 1. BERANDA (HERO) -->
+        <section id="beranda" class="tab-section active">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <span class="badge"><span class="wave-hand">👋</span> <span data-i18n="hero_badge">Halo, Selamat Datang!</span></span>
+                    <h1><span data-i18n="hero_im">Saya</span> <span>Melanie Gustania Nur Hapsari</span></h1>
+                    <h3><span data-i18n="hero_role">Mahasiswa Informatika</span> | <span id="typingText" class="typing-cursor">Web Development Enthusiast</span></h3>
+                    <p data-i18n="hero_desc">Mahasiswa Informatika di Universitas Teknologi Digital Indonesia (UTDI) yang bersemangat terhadap teknologi, pembelajaran berkelanjutan, serta pengembangan web dan desain antarmuka.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary nav-trigger" data-target="organisasi" data-i18n="btn_view_projects">Lihat Proyek</button>
+                        <button type="button" 
+                                id="cvPreviewBtn"
+                                class="btn btn-outline preview-trigger"
+                                data-images="CV1.png, CV2.png"
+                                data-captions="Curriculum Vitae - Halaman 1, Curriculum Vitae - Halaman 2"
+                                data-title="Curriculum Vitae | Melanie Gustania Nur Hapsari"
+                                data-desc="Geser ke kiri atau kanan untuk melihat halaman CV, atau klik tombol di bawah untuk membuka/mengunduh versi penuh."
+                                data-link="CV_Melanie Gustania Nur Hapsari.pdf"
+                                data-link-text="Buka / Unduh CV">
+                            <i class="fas fa-file-alt"></i> <span data-i18n="btn_view_cv">Lihat CV</span>
+                        </button>
+                        <button class="btn btn-outline nav-trigger" data-target="kontak" data-i18n="btn_contact_me">Hubungi Saya</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-wrapper">
+                        <img src="profil1.jpeg" alt="Foto Profil Melanie Gustania Nur Hapsari">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TENTANG SAYA -->
+        <section id="tentang" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="about_title">Tentang Saya</h2>
+                    <p data-i18n="about_subtitle">Mengenal lebih dekat latar belakang, kepribadian, dan tujuan saya</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-top-grid">
+                        <div class="about-photo-frame">
+                            <img src="profil.jpeg" alt="Foto Melanie Gustania Nur Hapsari">
+                        </div>
+
+                        <div class="about-text">
+                            <p data-i18n-html="about_p1">
+                                Mahasiswa semester 5 Program Studi <strong>Informatika</strong> di <strong>Universitas Teknologi Digital Indonesia (UTDI)</strong> dengan ketertarikan pada bidang teknologi, khususnya <strong>Web Development</strong> dan <strong>UI/UX Design</strong>. Memiliki pengalaman mengembangkan proyek website, merancang antarmuka aplikasi menggunakan Figma, serta kemampuan dasar HTML, CSS, dan JavaScript. Terbiasa menggunakan tools pendukung seperti Canva, Microsoft Office, CapCut, dan Alight Motion.
+                            </p>
+                            <p data-i18n-html="about_p2">
+                                Aktif dalam organisasi <strong>HIMAFORKA (Himpunan Mahasiswa Informatika)</strong> sebagai anggota Divisi Jaringan serta menjabat sebagai <strong>Wakil Bendahara Thras One</strong>, organisasi muda-mudi Desa Sonopakis Lor RT 01. Memiliki pengalaman dalam kepanitiaan, kegiatan sosial dan kemanusiaan, serta pelestarian lingkungan.
+                            </p>
+                            <p data-i18n-html="about_p3">
+                                Berbagai pengalaman tersebut membentuk kemampuan komunikasi, kerja sama tim, kepemimpinan, manajemen waktu, dan tanggung jawab. Dikenal sebagai pribadi yang disiplin, kreatif, mudah beradaptasi, serta memiliki semangat belajar tinggi. Memiliki motivasi untuk terus mengembangkan keterampilan, memperoleh pengalaman profesional, dan memberikan kontribusi melalui kesempatan <strong>magang</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="about-info">
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-user"></i></div>
+                            <div>
+                                <span data-i18n="info_name_label">Nama Lengkap</span>
+                                <strong>Melanie Gustania Nur Hapsari</strong>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <span data-i18n="info_loc_label">Domisili</span>
+                                <strong>Bantul, Yogyakarta</strong>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span data-i18n="info_email_label">Email</span>
+                                <strong>melaniegustania@gmail.com</strong>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <span data-i18n="info_status_label">Status</span>
+                                <strong data-i18n="info_status_val">Mahasiswa Aktif (S1 Informatika)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENDIDIKAN & SKILL -->
+        <section id="pendidikan-skill" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="edu_title">Pendidikan & Keahlian</h2>
+                    <p data-i18n="edu_subtitle">Riwayat akademis serta kompetensi teknis dan desain</p>
+                </div>
+
+                <div class="edu-skill-grid">
+                    <!-- Kolom Pendidikan -->
+                    <div class="edu-box">
+                        <h3><i class="fas fa-graduation-cap"></i> <span data-i18n="edu_box_title">Pendidikan</span></h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <span class="year" data-i18n="edu1_year">2024 – Sekarang</span>
+                                <h4 data-i18n="edu1_degree">S1 Informatika (Bachelor of Informatics)</h4>
+                                <p class="institution">Universitas Teknologi Digital Indonesia (UTDI)</p>
+                                <p class="desc" data-i18n="edu1_desc">Sedang menempuh gelar Sarjana Teknik Informatika, dengan fokus pada pemrograman, sistem basis data, pengembangan web, dan rekayasa perangkat lunak.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="year">2021 – 2024</span>
+                                <h4 data-i18n="edu2_degree">Teknik Komputer dan Jaringan (TKJ)</h4>
+                                <p class="institution">SMK Negeri 1 Sewon</p>
+                                <p class="desc" data-i18n="edu2_desc">Menyelesaikan pendidikan kejuruan di bidang Teknik Komputer dan Jaringan, berfokus pada jaringan komputer, instalasi perangkat keras, sistem operasi, dan pemeliharaan jaringan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Skill -->
+                    <div class="skill-box">
+                        <h3><i class="fas fa-code"></i> <span data-i18n="skill_box_title">Keahlian (Skills)</span></h3>
+                        <div class="skill-category">
+                            <h4 data-i18n="skill_tech_title">Technical & Design Skills</h4>
+                            <div class="skill-app-grid">
+                                <div class="skill-app-card">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                    <span>HTML & CSS</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                    <span>JavaScript</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="Web Development">
+                                    <span>Web Dev (Basic)</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
+                                    <span>Figma</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva">
+                                    <span>Canva</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <i class="fas fa-file-word skill-fa-icon" style="color: #2563eb;"></i>
+                                    <span>MS Office</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <i class="fas fa-laptop-code skill-fa-icon" style="color: #f59e0b;"></i>
+                                    <span>Google Colab</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <i class="fas fa-film skill-fa-icon" style="color: #0f172a;"></i>
+                                    <span>CapCut</span>
+                                </div>
+                                <div class="skill-app-card">
+                                    <i class="fas fa-video skill-fa-icon" style="color: #4f46e5;"></i>
+                                    <span>Alight Motion</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skill-category" style="margin-bottom: 0;">
+                            <h4>Soft Skills</h4>
+                            <div class="skill-tags soft">
+                                <span data-i18n="soft_1">Komunikasi</span>
+                                <span data-i18n="soft_2">Kerja Sama Tim</span>
+                                <span data-i18n="soft_3">Kepemimpinan</span>
+                                <span data-i18n="soft_4">Manajemen Waktu</span>
+                                <span data-i18n="soft_5">Adaptabilitas</span>
+                                <span data-i18n="soft_6">Pemecahan Masalah</span>
+                                <span data-i18n="soft_7">Kreativitas</span>
+                                <span data-i18n="soft_8">Cepat Belajar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PENGALAMAN (SLIDER 3-3) -->
+        <section id="pengalaman" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="exp_title">Pengalaman Kepanitiaan & Kegiatan</h2>
+                    <p data-i18n="exp_subtitle">Keterlibatan aktif dalam kepanitiaan acara serta kegiatan kampus maupun lingkungan</p>
+                </div>
+
+                <div class="card-slider-wrapper" data-per-page="3">
+                    <button type="button" class="card-nav-btn prev" aria-label="Geser ke kiri">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="card-slider-track exp-slider-track">
+                        <!-- Pengalaman 1 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="pesertalatihankader.jpeg" alt="Dokumentasi Latihan Kader XX UTDI">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2024</span></div>
+                                <h3 data-i18n="exp1_title">Peserta Latihan Kader XX</h3>
+                                <p class="institution">HIMAFORKA UTDI</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp1Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="pesertalatihankader.jpeg"
+                                       data-title="Peserta Latihan Kader XX • HIMAFORKA UTDI (9–10 November 2024)"
+                                       data-desc="Berpartisipasi aktif dalam kegiatan pengkaderan mahasiswa bertema 'Diversity to Unity, Unity to Family' di Yogyakarta. | Fokus Kegiatan: Pelatihan dasar kepemimpinan, manajemen organisasi mahasiswa, dan komunikasi efektif. | Tujuan: Membangun karakter kepemimpinan serta menumbuhkan solidaritas dan kerja sama antaranggota himpunan.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 2 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="pantiakulum.jpeg" alt="Suasana Kuliah Umum">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2025</span></div>
+                                <h3 data-i18n="exp2_title">Panitia Kuliah Umum</h3>
+                                <p class="institution">HIMAFORKA UTDI</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp2Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="pantiakulum.jpeg"
+                                       data-title="Panitia Kuliah Umum • HIMAFORKA UTDI (2025)"
+                                       data-desc="Berpartisipasi aktif sebagai panitia pelaksana kegiatan Kuliah Umum HIMAFORKA UTDI. | Peran & Tugas: Mengoordinasikan persiapan logistik acara, mengatur alur registrasi, serta mendampingi peserta selama acara berlangsung. | Tujuan: Memastikan seluruh rangkaian kuliah umum berjalan tertib, kondusif, dan memberikan wawasan teknologi bagi mahasiswa.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 3 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="penggalang_dana.jpeg" alt="Dokumentasi Kegiatan Penggalangan Dana">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2025</span></div>
+                                <h3 data-i18n="exp3_title">Penggalangan Dana Bencana Sumatra</h3>
+                                <p class="institution">HIMAFORKA UTDI × Asar Humanity</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp3Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="penggalang_dana.jpeg"
+                                       data-title="Aksi Penggalangan Dana Bencana Sumatra • HIMAFORKA UTDI × Asar Humanity (7 Desember 2025)"
+                                       data-desc="Berpartisipasi aktif dalam kolaborasi aksi kemanusiaan bersama lembaga Asar Humanity. | Peran & Tugas: Melakukan kampanye donasi dan penggalangan dana secara langsung di lapangan untuk membantu korban musibah banjir dan tanah longsor di wilayah Sumatra (Aceh, Sumatra Utara, dan Sumatra Barat). | Tujuan: Meringankan beban masyarakat terdampak, menyalurkan bantuan darurat secara tepat sasaran, serta menumbuhkan kepedulian sosial mahasiswa.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 4 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="bersihpantai.jpeg" alt="Kegiatan Bersih-Bersih Pantai, Penanaman Mangrove, dan Pelepasan Penyu di Pantai Trisik">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2025</span></div>
+                                <h3 data-i18n="exp4_title">Kegiatan Lingkungan & Konservasi Pantai Trisik</h3>
+                                <p class="institution">HIMAFORKA UTDI × Pemuda Desa Pantai Trisik</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp4Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="bersihpantai.jpeg"
+                                       data-title="Konservasi Lingkungan Pantai Trisik • Kulon Progo (26 Oktober 2025)"
+                                       data-desc="Berpartisipasi aktif bersama Pemuda Desa setempat dalam aksi pelestarian pesisir di Pantai Trisik, Kulon Progo, Yogyakarta. | Rangkaian Kegiatan: Aksi bersih-bersih sampah pantai, penanaman bibit mangrove, serta pelepasan tukik/penyu ke habitat laut. | Tujuan: Menjaga kelestarian ekosistem pantai, mencegah abrasi, dan mendukung konservasi satwa laut yang dilindungi.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 5 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="latihankader.jpeg" alt="Dokumentasi Latihan Kader">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2025</span></div>
+                                <h3 data-i18n="exp5_title">Panitia Pelaksana Latihan Kader XXI</h3>
+                                <p class="institution">HIMAFORKA UTDI</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp5Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="latihankader.jpeg"
+                                       data-title="Panitia Pelaksana Latihan Kader XXI • Ploso Kuning (29–30 November 2025)"
+                                       data-desc="Berpartisipasi aktif sebagai panitia pelaksana kegiatan pengkaderan di Ploso Kuning. | Peran & Tugas: Mengawal jalannya rangkaian acara, menjaga kedisiplinan peserta, serta berkoordinasi lintas divisi selama kegiatan berlangsung. | Tujuan: Membentuk karakter kepemimpinan, tanggung jawab, dan kesiapan berorganisasi bagi generasi baru mahasiswa Informatika.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 6 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="devisinetworking.jpeg" alt="Divisi Jaringan HIMAFORKA UTDI">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2025 – 2026</span></div>
+                                <h3 data-i18n="exp6_title">Divisi Jaringan (Networking Division)</h3>
+                                <p class="institution">HIMAFORKA UTDI</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp6Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="devisinetworking.jpeg"
+                                       data-title="Anggota Divisi Jaringan • HIMAFORKA UTDI (2025–2026)"
+                                       data-desc="Berpartisipasi aktif sebagai pengurus Divisi Jaringan di HIMAFORKA UTDI. | Peran & Tugas: Menjadi penghubung (liaison) antara himpunan dengan mitra eksternal, menjalin komunikasi serta koordinasi kerja sama dengan lembaga kemanusiaan Asar Humanity dan Pemuda Desa Pantai Trisik (Kulon Progo), serta organisasi mahasiswa lainnya. | Tujuan: Memperluas jejaring kemitraan eksternal, membangun kolaborasi lintas komunitas, dan memastikan program kerja sosial maupun lingkungan himpunan berjalan lancar.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 7 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="maroonday.jpeg" alt="Panitia Maroonday 2026 UTDI">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time">2026</span></div>
+                                <h3 data-i18n="exp7_title">Panitia Maroonday 2026</h3>
+                                <p class="institution">HIMAFORKA UTDI</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp7Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="maroonday.jpeg"
+                                       data-title="Panitia Maroonday 2026 • HIMAFORKA UTDI (27 Juni 2026)"
+                                       data-desc="Berpartisipasi aktif sebagai panitia dalam penyelenggaraan webinar nasional bertema 'Peran AI, Cyber Security, dan Peluang Karir di Era Digital'. | Peran & Tugas: Mendukung koordinasi teknis acara, pengelolaan peserta, serta kelancaran sesi pemaparan materi. | Tujuan: Membekali peserta dengan pemahaman tren teknologi terkini serta kesiapan menghadapi peluang karier di industri digital.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pengalaman 8 -->
+                        <div class="exp-card">
+                            <div class="exp-card-img">
+                                <img src="thrashone.jpeg" alt="Anggota Organisasi Trash One">
+                            </div>
+                            <div class="exp-card-content">
+                                <div class="exp-card-header-meta"><span class="badge-time" data-i18n="exp8_time">2022 – Sekarang</span></div>
+                                <h3 data-i18n="exp8_title">Wakil Bendahara Muda-Mudi Trash One</h3>
+                                <p class="institution">Muda-Mudi Trash One • Desa SonoPakis Lor RT 01</p>
+                                <div class="card-action-right">
+                                    <a href="#" 
+                                       id="exp8Trigger"
+                                       class="card-link preview-trigger"
+                                       data-preview="thrashone.jpeg"
+                                       data-title="Wakil Bendahara Muda-Mudi Trash One • Desa SonoPakis Lor RT 01 (2022 – Sekarang)"
+                                       data-desc="Berpartisipasi aktif sejak tahun 2022 dan dipercaya menjabat sebagai Wakil Bendahara di organisasi kepemudaan Muda-Mudi Trash One, Desa SonoPakis Lor RT 01. | Peran & Tugas: Membantu pengelolaan kas organisasi, melakukan pencatatan pemasukan dan pengeluaran dana kegiatan secara transparan, serta ikut merencanakan dan melaksanakan berbagai program sosial, kemasyarakatan, hingga peringatan hari besar lingkungan. | Tujuan: Menjaga akuntabilitas keuangan organisasi, mempererat solidaritas antar-pemuda dusun, serta mendorong kontribusi aktif generasi muda dalam membangun lingkungan RT 01 yang rukun dan produktif.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="card-nav-btn next" aria-label="Geser ke kanan">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="card-slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- 5. PROYEK KETERAMPILAN (SLIDER 2-2) -->
+        <section id="organisasi" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="proj_title">Proyek Keterampilan</h2>
+                    <p data-i18n="proj_subtitle">Penerapan keterampilan pengembangan web dan perancangan UI/UX dalam proyek maupun kompetisi</p>
+                </div>
+
+                <div class="card-slider-wrapper" data-per-page="2">
+                    <button type="button" class="card-nav-btn prev" aria-label="Geser ke kiri">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="card-slider-track proj-slider-track">
+
+                        <!-- Proyek 1 -->
+                        <div class="org-showcase-card">
+                            <div class="org-photo-box">
+                                <img src="proyek2.jpeg" alt="Implementasi Metode Newton-Raphson Berbasis Web">
+                                <span class="org-period-badge">2026</span>
+                                <div class="org-floating-icon"><i class="fas fa-square-root-alt"></i></div>
+                            </div>
+                            <div class="org-showcase-body">
+                                <h3 data-i18n="proj1_title">Implementasi Metode Newton-Raphson Berbasis Web</h3>
+                                <p class="org-subtitle" data-i18n="proj1_sub">Projek Akademik • Mata Kuliah Metode Numerik</p>
+                                <p class="org-desc" data-i18n="proj1_desc">
+                                    Mengembangkan aplikasi berbasis web untuk mengotomatisasi perhitungan pencarian akar persamaan non-linear menggunakan metode Newton-Raphson, lengkap dengan tabel iterasi dan grafik visualisasi konvergensi.
+                                </p>
+                                <div class="card-action-right">
+                                    <a href="https://melaniegustania.github.io/AplikasiWebsite_NewtonRapshon/" 
+                                       id="proj1Trigger"
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link preview-trigger"
+                                       data-preview="proyek2.jpeg"
+                                       data-title="Implementasi Metode Newton-Raphson Berbasis Web • Mata Kuliah Metode Numerik (2026)"
+                                       data-desc="Proyek Mata Kuliah Metode Numerik yang berfokus pada implementasi algoritma komputasi ke dalam aplikasi web interaktif. | Masalah yang Dipecahkan: Mengatasi kerumitan dan risiko kesalahan hitung saat menyelesaikan iterasi akar persamaan non-linear secara manual. | Peran & Kontribusi: Berperan aktif bersama tim dalam merancang antarmuka web, mengimplementasikan logika perhitungan iterasi metode Newton-Raphson, serta melakukan pengujian akurasi sistem. | Teknologi: HTML, CSS, JavaScript, dan Chart.js. | Hasil & Pembelajaran: Menghasilkan aplikasi yang mampu menghitung akar persamaan secara otomatis, menampilkan rincian langkah pada tabel iterasi, serta memvisualisasikan perubahan error dan nilai x melalui grafik interaktif.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://melaniegustania.github.io/AplikasiWebsite_NewtonRapshon/" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link">
+                                        <span data-i18n="btn_view_web">Lihat Website</span> <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                    <a href="https://drive.google.com/file/d/1TfeI1TDgmJ-_2P7pEZ2uIR8AaNa52nrq/view?usp=sharing" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link">
+                                        <span data-i18n="btn_view_report">Lihat Laporan</span> <i class="fas fa-file-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Proyek 2 -->
+                        <div class="org-showcase-card">
+                            <div class="org-photo-box">
+                                <img src="figma.jpeg" alt="UI/UX Designer Aplikasi KantinKu">
+                                <span class="org-period-badge">2026</span>
+                                <div class="org-floating-icon"><i class="fas fa-pencil-ruler"></i></div>
+                            </div>
+                            <div class="org-showcase-body">
+                                <h3 data-i18n="proj2_title">UI/UX Designer – Aplikasi KantinKu</h3>
+                                <p class="org-subtitle" data-i18n="proj2_sub">Projek Akademik • Mata Kuliah IMK</p>
+                                <p class="org-desc" data-i18n="proj2_desc">
+                                    Merancang desain antarmuka dan pengalaman pengguna (UI/UX) aplikasi pemesanan makanan kantin kampus bernama KantinKu untuk mempermudah mahasiswa memesan makanan tanpa harus mengantre lama.
+                                </p>
+                                <div class="card-action-right">
+                                    <a href="https://www.figma.com/design/uBzSaTnKZeMeAjYRCzB3tM/KANTINKU?node-id=1-5&t=1SZewWznBw1lERSO-1" 
+                                       id="proj2Trigger"
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link preview-trigger"
+                                       data-preview="figma.jpeg"
+                                       data-title="UI/UX Designer – Aplikasi KantinKu (2026)"
+                                       data-desc="Merancang desain antarmuka dan pengalaman pengguna (UI/UX) aplikasi pemesanan makanan kantin kampus bernama KantinKu untuk mempermudah mahasiswa memesan makanan tanpa harus mengantre lama. | Masalah yang Ingin Dipecahkan: Antrean kantin yang panjang dan proses pemesanan makanan yang kurang praktis bagi mahasiswa. | Peran Saya: Berkontribusi dalam perancangan UI/UX aplikasi, mulai dari pembuatan user flow, wireframe, desain visual, hingga prototipe interaktif. | Tools yang Digunakan: Figma. | Hasil atau Pembelajaran: Menghasilkan desain prototipe aplikasi pemesanan makanan yang mudah digunakan serta memperoleh pengalaman dalam merancang antarmuka dan memahami kebutuhan pengguna.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://www.figma.com/design/uBzSaTnKZeMeAjYRCzB3tM/KANTINKU?node-id=1-5&t=1SZewWznBw1lERSO-1" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link">
+                                        <span data-i18n="btn_figma">Prototipe Figma</span> <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Proyek 3 -->
+                        <div class="org-showcase-card">
+                            <div class="org-photo-box">
+                                <img src="figma1.jpeg" alt="UI/UX Design Competition NutriLacta">
+                                <span class="org-period-badge">2026</span>
+                                <div class="org-floating-icon"><i class="fas fa-mobile-alt"></i></div>
+                            </div>
+                            <div class="org-showcase-body">
+                                <h3>UI/UX Design Competition – NutriLacta</h3>
+                                <p class="org-subtitle">FTI Competition – Kabinet Luminarya</p>
+                                <p class="org-desc" data-i18n="proj3_desc">
+                                    Merancang desain aplikasi mobile NutriLacta sebagai pendamping ibu dalam menyusui dan memantau perkembangan gizi bayi.
+                                </p>
+                                <div class="card-action-right">
+                                    <a href="https://www.figma.com/design/Tbb4LZ5wt5w4zXYl883gqk/NutriLacta?node-id=0-1&t=HseUXkDL9DFQmejO-1" 
+                                       id="proj3Trigger"
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link preview-trigger"
+                                       data-preview="figma1.jpeg"
+                                       data-title="UI/UX Design Competition – NutriLacta (2026)"
+                                       data-desc="Merancang desain aplikasi mobile NutriLacta sebagai pendamping ibu dalam menyusui dan memantau perkembangan gizi bayi. | Masalah yang Ingin Dipecahkan: Membantu ibu memperoleh panduan menyusui, rekomendasi MPASI, serta memantau pertumbuhan dan perkembangan bayi dengan lebih praktis. | Peran Saya: Berkontribusi dalam perancangan UI/UX aplikasi, pembuatan user flow, wireframe, desain antarmuka, dan prototipe interaktif. | Tools yang Digunakan: Figma. | Hasil atau Pembelajaran: Menghasilkan desain prototipe aplikasi dengan fitur panduan menyusui, jadwal menyusui, rekomendasi MPASI, dan grafik pertumbuhan bayi. Memperoleh pengalaman dalam merancang solusi digital berdasarkan kebutuhan pengguna serta mengikuti kompetisi desain UI/UX.">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://www.figma.com/design/Tbb4LZ5wt5w4zXYl883gqk/NutriLacta?node-id=0-1&t=HseUXkDL9DFQmejO-1" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link">
+                                        <span data-i18n="btn_figma">Prototipe Figma</span> <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Proyek 4 -->
+                        <div class="org-showcase-card">
+                            <div class="org-photo-box">
+                                <img src="website.jpeg" alt="Restaurant Nusantara Website Project">
+                                <span class="org-period-badge">2026</span>
+                                <div class="org-floating-icon"><i class="fas fa-utensils"></i></div>
+                            </div>
+                            <div class="org-showcase-body">
+                                <h3>Restaurant Nusantara Website Project</h3>
+                                <p class="org-subtitle" data-i18n="proj4_sub">Projek Akademik • Mata Kuliah Pemrograman Sisi Back End</p>
+                                <p class="org-desc" data-i18n="proj4_desc">
+                                    Mengembangkan website kuliner dengan fitur penelusuran menu makanan nusantara, pemesanan online, serta manajemen admin yang terstruktur.
+                                </p>
+                                <div class="card-action-right">
+                                    <a href="https://drive.google.com/file/d/1pqzH5AaRjisDonR044hqQtk30lWwbJQA/view?usp=sharing" 
+                                       id="proj4Trigger"
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link preview-trigger"
+                                       data-preview="website.jpeg"
+                                       data-title="Restaurant Nusantara Website Project • Mata Kuliah Pemrograman Sisi Back End (2026)"
+                                       data-desc="Mengembangkan website sistem informasi dan pemesanan kuliner khas nusantara yang interaktif dan mudah dikelola. | Masalah yang Dipecahkan: Mempermudah pelanggan menelusuri menu daerah dan memesan makanan secara online tanpa harus mengantre. | Peran & Kontribusi: Merancang tata letak antarmuka halaman pengguna, membangun fitur katalog menu, serta menyusun struktur halaman admin. | Teknologi: PHP, MySQL, HTML, CSS, dan JavaScript. | Hasil & Pembelajaran: Menghasilkan website kuliner dengan alur pemesanan online yang jelas serta manajemen menu yang terstruktur (terdokumentasi lengkap dalam laporan proyek).">
+                                        <span data-i18n="btn_view_detail">Lihat Detail</span> <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="https://drive.google.com/file/d/1pqzH5AaRjisDonR044hqQtk30lWwbJQA/view?usp=sharing" 
+                                       target="_blank" 
+                                       rel="noopener noreferrer" 
+                                       class="card-link">
+                                        <span data-i18n="btn_view_report">Lihat Laporan</span> <i class="fas fa-file-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="card-nav-btn next" aria-label="Geser ke kanan">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="card-slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- 6. SERTIFIKAT (SLIDER 2-2) -->
+        <section id="sertifikat" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="cert_title">Sertifikat</h2>
+                    <p data-i18n="cert_subtitle">Sertifikat kepanitiaan, seminar, dan lomba yang pernah saya ikuti</p>
+                </div>
+
+                <div class="card-slider-wrapper" data-per-page="2">
+                    <button type="button" class="card-nav-btn prev" aria-label="Geser ke kiri">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <div class="card-slider-track cert-slider-track">
+
+                        <!-- Sertifikat 1: Kepanitiaan -->
+                        <div class="portfolio-card">
+                            <div class="card-img">
+                                <img src="maroonday.jpeg" alt="Sertifikat Kepanitiaan HIMAFORKA UTDI" loading="lazy">
+                                <span class="tag-type cert" data-i18n="cert1_tag">Kepanitiaan</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 data-i18n="cert1_title">Sertifikat Kepanitiaan HIMAFORKA</h3>
+                                <div class="tech-stack">
+                                    <span>HIMAFORKA UTDI</span><span>2024 – 2026</span>
+                                </div>
+                                <p data-i18n="cert1_desc">Aktif berkontribusi sebagai pengurus harian dan panitia HIMAFORKA UTDI dalam berbagai kegiatan organisasi, kepemimpinan, serta kegiatan sosial dan pengabdian masyarakat, termasuk Latihan Kader, Kuliah Umum, penggalangan dana bersama Asar Humanity, dan Konservasi Pantai Trisik di Kulon Progo.</p>
+                                <div class="card-action-right">
+                                    <a href="#"
+                                       id="cert1Trigger"
+                                       data-images="panitia.jpeg, panitia1.jpeg, panitia2.jpeg, latihankadersertifikat.jpeg."
+                                       data-captions="Panitia Kuliah Umum 2024, Panitia Latihan Kader XXI (2025), Panitia Maroonday (2026), Peserta Latihan Kader XX (2024), Sertifikat Kepanitiaan HIMAFORKA"
+                                       data-title="Sertifikat Kepanitiaan HIMAFORKA (2024 – 2026)"
+                                       data-desc="Geser ke kiri atau kanan untuk melihat dokumentasi dan sertifikat kepanitiaan HIMAFORKA UTDI."
+                                       class="card-link preview-trigger">
+                                        <span data-i18n="btn_view_cert">Lihat Sertifikat</span> <i class="fas fa-images"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 2: Seminar & Webinar -->
+                        <div class="portfolio-card">
+                            <div class="card-img">
+                                <img src="sertifikat.png" alt="Sertifikat webinar dan seminar" loading="lazy">
+                                <span class="tag-type cert" data-i18n="cert2_tag">Seminar &amp; Webinar</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 data-i18n="cert2_title">Sertifikat Seminar dan Webinar</h3>
+                                <div class="tech-stack">
+                                    <span>Seminar</span><span>Webinar</span><span data-i18n="cert2_year">2024 – Sekarang</span>
+                                </div>
+                                <p data-i18n="cert2_desc">Kumpulan sertifikat partisipasi dalam berbagai seminar dan webinar yang berfokus pada pengembangan wawasan, peningkatan kompetensi, serta pengetahuan di bidang teknologi dan pengembangan diri.</p>
+                                <div class="card-action-right">
+                                    <a href="#"
+                                       id="cert2Trigger"
+                                       data-images="seminar1.jpeg, seminar2.jpeg, seminar3.jpeg, seminar5.jpg, seminar6.jpg, seminar7.jpg"
+                                       data-captions="Sertifikat Webinar 1, Sertifikat Webinar 2, Sertifikat Webinar 3, Sertifikat Seminar 4, Sertifikat Webinar 5, Sertifikat Webinar 6"
+                                       data-title="Sertifikat Seminar dan Webinar"
+                                       data-desc="Kumpulan sertifikat peserta seminar dan webinar di bidang teknologi dan pengembangan diri."
+                                       class="card-link preview-trigger">
+                                        <span data-i18n="btn_view_cert">Lihat Sertifikat</span> <i class="fas fa-images"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 3: Lomba -->
+                        <div class="portfolio-card">
+                            <div class="card-img">
+                                <img src="figma1.jpeg" alt="Sertifikat lomba UI/UX FTI Competition Kabinet Luminarya" loading="lazy">
+                                <span class="tag-type cert" data-i18n="cert3_tag">Lomba</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 data-i18n="cert3_title">Sertifikat Kompetensi &amp; Lomba</h3>
+                                <div class="tech-stack">
+                                    <span>FTI Competition</span><span>Kabinet Luminarya</span><span>2026</span>
+                                </div>
+                                <p data-i18n="cert3_desc">Berpartisipasi dalam kompetisi UI/UX Design dengan merancang prototipe aplikasi NutriLacta sebagai solusi digital untuk membantu ibu dalam menyusui, pemantauan pertumbuhan bayi, dan panduan pemberian MPASI.</p>
+                                <div class="card-action-right">
+                                    <a href="#"
+                                       id="cert3Trigger"
+                                       data-images="sertifikatkompetensi.jpeg, figma1.jpeg"
+                                       data-captions="Sertifikat Kompetensi UI/UX NutriLacta, Desain Antarmuka NutriLacta"
+                                       data-title="Sertifikat Kompetensi & Lomba UI/UX (2026)"
+                                       data-desc="Sertifikat keikutsertaan dalam kompetensi UI/UX Design dengan karya prototipe aplikasi pendamping ibu menyusui dan MPASI."
+                                       class="card-link preview-trigger">
+                                        <span data-i18n="btn_view_cert">Lihat Sertifikat</span> <i class="fas fa-images"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat 4: PESONA UTDI (Orientasi Kampus) -->
+                        <div class="portfolio-card">
+                            <div class="card-img">
+                                <img src="logoutdi.jpeg" alt="Sertifikat PESONA UTDI 2024" loading="lazy">
+                                <span class="tag-type cert" data-i18n="cert4_tag">Orientasi Kampus</span>
+                            </div>
+                            <div class="card-body">
+                                <h3 data-i18n="cert4_title">Sertifikat PESONA UTDI 2024</h3>
+                                <div class="tech-stack">
+                                    <span>UTDI</span><span>17 – 19 September 2024</span><span data-i18n="cert4_grade">Predikat Baik Sekali</span>
+                                </div>
+                                <p data-i18n-html="cert4_desc">Mengikuti dan menyelesaikan rangkaian program orientasi mahasiswa baru (PESONA UTDI) sebagai kegiatan wajib institusi untuk pengenalan lingkungan akademik, tata kelola kampus, serta pembentukan karakter dan kedisiplinan mahasiswa dengan predikat kelulusan <strong>Baik Sekali</strong>.</p>
+                                <div class="card-action-right">
+                                    <a href="#"
+                                       id="cert4Trigger"
+                                       data-images="pesona.jpeg, pesona1.jpeg, pesona2.jpeg, pesona3.jpeg"
+                                       data-captions="Sertifikat Kelulusan PESONA UTDI 2024 (Predikat Baik Sekali), Dokumentasi Kegiatan PESONA 1, Dokumentasi Kegiatan PESONA 2, Dokumentasi Kegiatan PESONA 3"
+                                       data-title="Sertifikat PESONA UTDI 2024 • Universitas Teknologi Digital Indonesia"
+                                       data-desc="Program orientasi akademik wajib bagi mahasiswa baru Universitas Teknologi Digital Indonesia yang diselenggarakan pada 17–19 September 2024. | Fokus Kegiatan: Pengenalan budaya akademik perguruan tinggi, etika mahasiswa, penguatan kerja sama tim, dan adaptasi lingkungan kampus. | Hasil & Capaian: Dinyatakan LULUS dengan kriteria Baik Sekali."
+                                       class="card-link preview-trigger">
+                                        <span data-i18n="btn_view_cert">Lihat Sertifikat</span> <i class="fas fa-images"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="card-nav-btn next" aria-label="Geser ke kanan">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="card-slider-dots"></div>
+            </div>
+        </section>
+
+        <!-- 7. KONTAK -->
+        <section id="kontak" class="tab-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="contact_title">Hubungi Saya</h2>
+                </div>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3 data-i18n="contact_sub">Mari Terhubung</h3>
+                        <p data-i18n="contact_desc">Jangan ragu untuk menghubungi saya melalui formulir di samping atau melalui informasi kontak berikut:</p>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>melaniegustania@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+62 838-9388-3735</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-at"></i>
+                            <span>@melaniegustania</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Bantul, Yogyakarta</span>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.instagram.com/owyaaiwrfy.cas902?evlk=bG55bDhrajBwMTgw" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="mailto:melaniegustania@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-i18n="form_name">Nama Lengkap</label>
+                            <input type="text" id="name" data-i18n-placeholder="form_name_ph" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="form_email">Alamat Email</label>
+                            <input type="email" id="email" data-i18n-placeholder="form_email_ph" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form_msg">Pesan</label>
+                            <textarea id="message" rows="5" data-i18n-placeholder="form_msg_ph" placeholder="Tulis pesan Anda untuk Melanie..." required></textarea>
+                        </div>
+                        <div class="form-submit-right">
+                            <button type="submit" class="btn btn-primary"><span data-i18n="form_send">Kirim Pesan</span> <i class="fas fa-paper-plane"></i></button>
+                        </div>
+                        <p id="formFeedback" class="form-feedback"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 | Portofolio Melanie Gustania Nur Hapsari.</p>
+        </div>
+    </footer>
+
+    <!-- Popup / Modal Pratinjau Sertifikat, Proyek & Detail Pengalaman -->
+    <div class="preview-modal" id="previewModal" aria-hidden="true">
+        <div class="preview-modal-backdrop" id="closeModalBackdrop"></div>
+        <div class="preview-modal-box">
+            <button type="button" class="preview-modal-close" id="closeModalBtn" aria-label="Tutup">×</button>
+            <h3 id="modalTitle">Pratinjau</h3>
+            <div id="modalDesc" class="preview-modal-desc"></div>
+            <div class="preview-modal-media">
+                <img id="modalImage" src="" alt="">
+            </div>
+            <div class="preview-modal-actions" id="modalActions">
+                <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Buka di Tab Baru <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
